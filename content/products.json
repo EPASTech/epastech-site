@@ -1,0 +1,126 @@
+{
+  "categories": [
+    { "id": "electronics", "title": "الکترونیک" },
+    { "id": "photonics", "title": "فتونیک" }
+  ],
+
+  "products": [
+    {
+      "slug": "sample-electronics-1",
+      "name": "محصول نمونه ۱",
+      "model": "MODEL-E1",
+      "category": "electronics",
+      "featured": true,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی.",
+        "می‌توانید چند پاراگراف بنویسید؛ هر پاراگراف یک خط جدا در فایل محصولات است."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"],
+        ["مشخصه ۳", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-electronics.svg",
+      "gallery": [],
+      "datasheet": ""
+    },
+    {
+      "slug": "sample-photonics-1",
+      "name": "محصول نمونه ۲",
+      "model": "MODEL-P1",
+      "category": "photonics",
+      "featured": true,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"],
+        ["مشخصه ۳", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-photonics.svg",
+      "gallery": [],
+      "datasheet": ""
+    },
+    {
+      "slug": "sample-electronics-2",
+      "name": "محصول نمونه ۳",
+      "model": "MODEL-E2",
+      "category": "electronics",
+      "featured": true,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-electronics.svg",
+      "gallery": [],
+      "datasheet": ""
+    },
+    {
+      "slug": "sample-photonics-2",
+      "name": "محصول نمونه ۴",
+      "model": "MODEL-P2",
+      "category": "photonics",
+      "featured": false,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-photonics.svg",
+      "gallery": [],
+      "datasheet": ""
+    },
+    {
+      "slug": "sample-electronics-3",
+      "name": "محصول نمونه ۵",
+      "model": "MODEL-E3",
+      "category": "electronics",
+      "featured": false,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-electronics.svg",
+      "gallery": [],
+      "datasheet": ""
+    },
+    {
+      "slug": "sample-photonics-3",
+      "name": "محصول نمونه ۶",
+      "model": "MODEL-P3",
+      "category": "photonics",
+      "featured": false,
+      "summary": "این یک محصول نمونه است. نام، تصویر و توضیحات آن را با اطلاعات محصول واقعی جایگزین کنید.",
+      "description": [
+        "توضیح کامل محصول در این بخش قرار می‌گیرد: کاربرد، مزیت‌ها و نکات فنی."
+      ],
+      "features": ["ویژگی شاخص ۱", "ویژگی شاخص ۲", "ویژگی شاخص ۳"],
+      "specs": [
+        ["مشخصه ۱", "مقدار"],
+        ["مشخصه ۲", "مقدار"]
+      ],
+      "image": "assets/img/products/placeholder-photonics.svg",
+      "gallery": [],
+      "datasheet": ""
+    }
+  ]
+}

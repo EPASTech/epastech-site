@@ -1,0 +1,8 @@
+# Generated website (built by build.py, and by GitHub Actions on every push)
+dist/
+
+# Local preview screenshots and browser profile
+_preview/
+
+__pycache__/
+*.pyc

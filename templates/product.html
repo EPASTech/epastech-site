@@ -1,0 +1,32 @@
+{{{ page_banner }}}
+
+<section class="section">
+  <div class="container">
+    <div class="product-layout">
+      <div class="gallery reveal">
+        <div class="gallery-main">
+          <img src="{{ product.image_url }}" alt="{{ product.name }}" width="800" height="600" data-gallery-main>
+        </div>
+        {{{ gallery_thumbs }}}
+      </div>
+
+      <div class="product-info reveal">
+        <div class="product-meta">
+          {{{ product_badge }}}
+          {{{ product_model }}}
+        </div>
+        <p class="product-lead">{{ product.summary }}</p>
+        {{{ product_features }}}
+        <div class="product-actions">
+          {{{ product_actions }}}
+        </div>
+      </div>
+    </div>
+
+    {{{ product_details }}}
+  </div>
+</section>
+
+{{{ related_section }}}
+
+{{{ cta_band }}}

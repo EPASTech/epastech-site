@@ -1,0 +1,65 @@
+<section class="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="container hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow eyebrow-light">{{ home.hero.eyebrow }}</p>
+      <h1>{{ home.hero.title }} <span class="text-gradient">{{ home.hero.titleHighlight }}</span></h1>
+      <p class="hero-lead">{{ home.hero.text }}</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="{{ nav.products }}">مشاهده محصولات {{{ icon.arrow-left }}}</a>
+        <a class="btn btn-ghost" href="{{ nav.contact }}">تماس با ما</a>
+      </div>
+    </div>
+    <div class="hero-visual" aria-hidden="true">
+      {{{ hero_art }}}
+    </div>
+  </div>
+</section>
+
+<section class="section" id="fields">
+  <div class="container">
+    <header class="section-head center reveal">
+      <p class="eyebrow">{{ home.fields.eyebrow }}</p>
+      <h2 class="section-title">{{ home.fields.title }}</h2>
+      <p class="section-lead">{{ home.fields.text }}</p>
+    </header>
+    <div class="grid grid-2">
+      {{{ field_cards }}}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <div class="section-head-row reveal">
+      <header class="section-head">
+        <p class="eyebrow">{{ home.featured.eyebrow }}</p>
+        <h2 class="section-title">{{ home.featured.title }}</h2>
+        <p class="section-lead">{{ home.featured.text }}</p>
+      </header>
+      <a class="btn btn-outline" href="{{ nav.products }}">همه محصولات {{{ icon.arrow-left }}}</a>
+    </div>
+    <div class="grid grid-3">
+      {{{ featured_cards }}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container split">
+    <div class="reveal">
+      <p class="eyebrow">{{ home.aboutTeaser.eyebrow }}</p>
+      <h2 class="section-title">{{ home.aboutTeaser.title }}</h2>
+      <p class="section-lead">{{ home.aboutTeaser.text }}</p>
+      <ul class="value-list">
+        {{{ value_items }}}
+      </ul>
+      <a class="btn btn-dark" href="{{ nav.about }}">بیشتر درباره ما {{{ icon.arrow-left }}}</a>
+    </div>
+    <div class="wave-panel reveal" aria-hidden="true">
+      {{{ wave_art }}}
+    </div>
+  </div>
+</section>
+
+{{{ cta_band }}}

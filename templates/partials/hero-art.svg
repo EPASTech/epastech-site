@@ -1,0 +1,184 @@
+<svg class="hero-art" viewBox="0 0 600 520" fill="none" xmlns="http://www.w3.org/2000/svg" focusable="false">
+  <defs>
+    <radialGradient id="ha-halo" cx="330" cy="260" r="240" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6" stop-opacity=".45"/>
+      <stop offset=".55" stop-color="#6366f1" stop-opacity=".12"/>
+      <stop offset="1" stop-color="#6366f1" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="ha-core-glow" cx="330" cy="258" r="46" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity=".75"/>
+      <stop offset="1" stop-color="#67e8f9" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="ha-chip" x1="240" y1="170" x2="420" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#1d2d63"/>
+      <stop offset="1" stop-color="#0b1330"/>
+    </linearGradient>
+    <linearGradient id="ha-edge" x1="240" y1="170" x2="420" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#60a5fa" stop-opacity=".35"/>
+      <stop offset="1" stop-color="#a78bfa" stop-opacity=".85"/>
+    </linearGradient>
+    <linearGradient id="ha-ring" x1="306" y1="234" x2="354" y2="282" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#67e8f9"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="ha-beam" x1="660" y1="0" x2="374" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0"/>
+      <stop offset=".55" stop-color="#e0f2fe" stop-opacity=".85"/>
+      <stop offset="1" stop-color="#ffffff"/>
+    </linearGradient>
+    <linearGradient id="ha-ray-1" x1="236" y1="0" x2="-800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#22d3ee"/>
+      <stop offset=".4" stop-color="#22d3ee" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#22d3ee" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ha-ray-2" x1="236" y1="0" x2="-800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3b82f6"/>
+      <stop offset=".4" stop-color="#3b82f6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#3b82f6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ha-ray-3" x1="236" y1="0" x2="-800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#8b5cf6"/>
+      <stop offset=".4" stop-color="#8b5cf6" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#8b5cf6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ha-ray-4" x1="236" y1="0" x2="-800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ec4899"/>
+      <stop offset=".4" stop-color="#ec4899" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#ec4899" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="ha-ray-5" x1="236" y1="0" x2="-800" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f59e0b"/>
+      <stop offset=".4" stop-color="#f59e0b" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#f59e0b" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <circle cx="330" cy="260" r="240" fill="url(#ha-halo)"/>
+
+  <!-- PCB traces -->
+  <g stroke="#94a3b8" stroke-opacity=".34" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M262 156V118H170V70"/>
+    <path d="M296 156V96H232V40"/>
+    <path d="M330 156V60"/>
+    <path d="M364 156V104H430V52"/>
+    <path d="M398 156V126H500V84"/>
+    <path d="M262 364V402H170V450"/>
+    <path d="M296 364V424H232V480"/>
+    <path d="M330 364V460"/>
+    <path d="M364 364V416H430V468"/>
+    <path d="M398 364V394H500V436"/>
+    <path d="M434 205H470V150H556"/>
+    <path d="M434 237H506V204H572"/>
+    <path d="M434 283H506V316H572"/>
+    <path d="M434 315H470V370H556"/>
+  </g>
+
+  <!-- Signals travelling toward the chip -->
+  <g stroke="#67e8f9" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <path class="flow flow-slow" d="M170 70V118H262V156"/>
+    <path class="flow flow-slow flow-delay-1" d="M430 52V104H364V156"/>
+    <path class="flow flow-slow flow-delay-2" d="M232 480V424H296V364"/>
+    <path class="flow flow-slow" d="M500 436V394H398V364"/>
+    <path class="flow flow-slow flow-delay-1" d="M556 150H470V205H434"/>
+    <path class="flow flow-slow flow-delay-2" d="M572 316H506V283H434"/>
+  </g>
+
+  <!-- Vias -->
+  <g fill="#0a1022" stroke="#94a3b8" stroke-opacity=".6" stroke-width="1.6">
+    <circle cx="170" cy="70" r="4.5"/>
+    <circle cx="232" cy="40" r="4.5"/>
+    <circle cx="330" cy="60" r="4.5"/>
+    <circle cx="430" cy="52" r="4.5"/>
+    <circle cx="500" cy="84" r="4.5"/>
+    <circle cx="170" cy="450" r="4.5"/>
+    <circle cx="232" cy="480" r="4.5"/>
+    <circle cx="330" cy="460" r="4.5"/>
+    <circle cx="430" cy="468" r="4.5"/>
+    <circle cx="500" cy="436" r="4.5"/>
+    <circle cx="556" cy="150" r="4.5"/>
+    <circle cx="572" cy="204" r="4.5"/>
+    <circle cx="572" cy="316" r="4.5"/>
+    <circle cx="556" cy="370" r="4.5"/>
+  </g>
+
+  <!-- Dispersed light leaving the chip -->
+  <g stroke-linecap="round">
+    <g opacity=".16" stroke-width="11">
+      <path d="M236 260L-800 -315.6" stroke="url(#ha-ray-1)"/>
+      <path d="M236 260L-800 -27.8" stroke="url(#ha-ray-2)"/>
+      <path d="M236 260L-800 260" stroke="url(#ha-ray-3)"/>
+      <path d="M236 260L-800 547.8" stroke="url(#ha-ray-4)"/>
+      <path d="M236 260L-800 835.6" stroke="url(#ha-ray-5)"/>
+    </g>
+    <g stroke-width="2.6">
+      <path d="M236 260L-800 -315.6" stroke="url(#ha-ray-1)"/>
+      <path d="M236 260L-800 -27.8" stroke="url(#ha-ray-2)"/>
+      <path d="M236 260L-800 260" stroke="url(#ha-ray-3)"/>
+      <path d="M236 260L-800 547.8" stroke="url(#ha-ray-4)"/>
+      <path d="M236 260L-800 835.6" stroke="url(#ha-ray-5)"/>
+    </g>
+    <g stroke="#ffffff" stroke-opacity=".9" stroke-width="2.6">
+      <path class="flow flow-photon" d="M236 260L-800 -315.6"/>
+      <path class="flow flow-photon flow-delay-1" d="M236 260L-800 -27.8"/>
+      <path class="flow flow-photon flow-delay-2" d="M236 260L-800 260"/>
+      <path class="flow flow-photon" d="M236 260L-800 547.8"/>
+      <path class="flow flow-photon flow-delay-1" d="M236 260L-800 835.6"/>
+    </g>
+  </g>
+
+  <!-- Incoming beam -->
+  <path d="M660 260H430" stroke="url(#ha-beam)" stroke-width="13" stroke-linecap="round" opacity=".14"/>
+  <path d="M660 260H430" stroke="url(#ha-beam)" stroke-width="7" stroke-linecap="round" opacity=".22"/>
+  <path d="M660 260H430" stroke="url(#ha-beam)" stroke-width="3.5" stroke-linecap="round"/>
+
+  <!-- Chip pins -->
+  <g fill="#cbd5e1" fill-opacity=".55">
+    <rect x="257" y="156" width="10" height="14" rx="2"/>
+    <rect x="291" y="156" width="10" height="14" rx="2"/>
+    <rect x="325" y="156" width="10" height="14" rx="2"/>
+    <rect x="359" y="156" width="10" height="14" rx="2"/>
+    <rect x="393" y="156" width="10" height="14" rx="2"/>
+    <rect x="257" y="350" width="10" height="14" rx="2"/>
+    <rect x="291" y="350" width="10" height="14" rx="2"/>
+    <rect x="325" y="350" width="10" height="14" rx="2"/>
+    <rect x="359" y="350" width="10" height="14" rx="2"/>
+    <rect x="393" y="350" width="10" height="14" rx="2"/>
+    <rect x="420" y="200" width="14" height="10" rx="2"/>
+    <rect x="420" y="232" width="14" height="10" rx="2"/>
+    <rect x="420" y="278" width="14" height="10" rx="2"/>
+    <rect x="420" y="310" width="14" height="10" rx="2"/>
+  </g>
+
+  <!-- Chip body -->
+  <rect x="240" y="170" width="180" height="180" rx="28" fill="url(#ha-chip)" stroke="url(#ha-edge)" stroke-width="1.6"/>
+  <rect x="254" y="184" width="152" height="152" rx="18" stroke="#ffffff" stroke-opacity=".08"/>
+  <circle cx="270" cy="200" r="3" fill="#67e8f9" fill-opacity=".85"/>
+
+  <!-- On-chip waveguides -->
+  <path d="M420 260H374" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+  <path d="M286 260H244" stroke="#e0f2fe" stroke-width="2.6" stroke-linecap="round"/>
+
+  <!-- Photonic core with ring resonator -->
+  <circle class="pulse" cx="330" cy="258" r="46" fill="url(#ha-core-glow)"/>
+  <rect x="286" y="216" width="88" height="88" rx="18" fill="#0a1022" stroke="url(#ha-ring)" stroke-opacity=".75" stroke-width="1.4"/>
+  <circle cx="330" cy="254" r="20" stroke="url(#ha-ring)" stroke-width="3"/>
+  <circle class="ring-flow" cx="330" cy="254" r="20" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 113.66"/>
+  <path d="M300 284H360" stroke="#67e8f9" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Optical ports -->
+  <rect x="414" y="248" width="12" height="24" rx="6" fill="#e0f2fe"/>
+  <rect x="234" y="246" width="12" height="28" rx="6" fill="#ffffff"/>
+
+  <text x="330" y="328" text-anchor="middle" direction="ltr" font-size="11" font-weight="700" letter-spacing="3" fill="#ffffff" fill-opacity=".42">EPAS</text>
+
+  <!-- Ambient particles -->
+  <g fill="#ffffff">
+    <circle class="twinkle" cx="118" cy="132" r="2"/>
+    <circle class="twinkle twinkle-delay-1" cx="540" cy="112" r="2.4"/>
+    <circle class="twinkle twinkle-delay-2" cx="548" cy="440" r="1.8"/>
+    <circle class="twinkle twinkle-delay-1" cx="104" cy="410" r="2.2"/>
+    <circle class="twinkle twinkle-delay-2" cx="476" cy="170" r="1.6"/>
+    <circle class="twinkle" cx="200" cy="330" r="1.6"/>
+  </g>
+</svg>

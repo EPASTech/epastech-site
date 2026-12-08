@@ -1,0 +1,41 @@
+{{{ page_banner }}}
+
+<section class="section">
+  <div class="container split">
+    <div class="prose reveal">
+      <p class="eyebrow">معرفی شرکت</p>
+      <h2 class="section-title">{{ company.legalName }}</h2>
+      {{{ about_paragraphs }}}
+    </div>
+    <div class="wave-panel reveal" aria-hidden="true">
+      {{{ wave_art }}}
+    </div>
+  </div>
+</section>
+
+<section class="section section-soft">
+  <div class="container">
+    <header class="section-head center reveal">
+      <p class="eyebrow">{{ home.fields.eyebrow }}</p>
+      <h2 class="section-title">{{ home.fields.title }}</h2>
+      <p class="section-lead">{{ home.fields.text }}</p>
+    </header>
+    <div class="grid grid-2">
+      {{{ field_cards }}}
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="container">
+    <header class="section-head center reveal">
+      <p class="eyebrow">{{ home.values.eyebrow }}</p>
+      <h2 class="section-title">{{ home.values.title }}</h2>
+    </header>
+    <div class="grid grid-3">
+      {{{ value_cards }}}
+    </div>
+  </div>
+</section>
+
+{{{ cta_band }}}

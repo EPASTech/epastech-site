@@ -1,0 +1,26 @@
+{{{ page_banner }}}
+
+<section class="section">
+  <div class="container">
+    <div class="toolbar">
+      <div class="filter-chips" role="group" aria-label="فیلتر دسته‌بندی">
+        {{{ filter_chips }}}
+      </div>
+      <label class="search-field">
+        <span class="visually-hidden">جستجو در محصولات</span>
+        {{{ icon.search }}}
+        <input type="search" placeholder="جستجوی محصول…" autocomplete="off" data-search>
+      </label>
+    </div>
+
+    <p class="result-count" aria-live="polite" data-count></p>
+
+    <div class="grid grid-3" data-product-grid>
+      {{{ product_cards }}}
+    </div>
+
+    <p class="empty-state" hidden data-empty>محصولی با این مشخصات پیدا نشد.</p>
+  </div>
+</section>
+
+{{{ cta_band }}}
