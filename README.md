@@ -92,6 +92,13 @@ python -m http.server 8000 --directory dist
 
 سپس `http://localhost:8000` را در مرورگر باز کنید. پوشه‌ی `dist` خروجی ساخت است و در گیت ثبت نمی‌شود.
 
+## دامنه و DNS
+
+- دامنه‌ی `epastech.ir` در ایرنیک ثبت است و نیم‌سرورهایش روی Cloudflare تنظیم شده (`marlowe.ns.cloudflare.com` و `rex.ns.cloudflare.com`).
+- در Cloudflare چهار رکورد A برای `@` (نشانی‌های GitHub Pages: `185.199.108.153` تا `185.199.111.153`) و یک رکورد CNAME برای `www` (به `epastech.github.io`) وجود دارد. **Proxy status همه‌ی آن‌ها «Proxied» (ابر نارنجی)** و حالت **SSL/TLS روی Full** است.
+- دلیل: از داخل ایران اتصال مستقیم به GitHub Pages با دامنه‌ی اختصاصی برقرار نمی‌شود. بازدیدکننده به Cloudflare وصل می‌شود و Cloudflare سایت را از گیت‌هاب می‌گیرد. رکوردها را به «DNS only» برنگردانید.
+- در گیت‌هاب (Settings ← Pages) دامنه‌ی اختصاصی `epastech.ir` ثبت و «Enforce HTTPS» روشن است.
+
 ## فونت
 
 فونت [وزیرمتن](https://github.com/rastikerdar/vazirmatn) با مجوز SIL Open Font License 1.1 (متن مجوز: `static/assets/fonts/OFL.txt`).
