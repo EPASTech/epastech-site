@@ -20,14 +20,18 @@
   --brand-200: #e6c3e2;
   --brand-100: #f5e9f4;
   --violet: #7c52a0;
-  --night-950: #0d0512;
-  --night-900: #160a1c;
-  --night-800: #22102b;
+  /* Deep purples of the dark surfaces: footer (950), signal panel and
+     call-to-action band (900), dark button (800). */
+  --night-950: #3b1740;
+  --night-900: #4d1e53;
+  --night-800: #5b2360;
   /* Colour laid over the photograph behind the page titles, as "R, G, B", and the
      matching plain colour shown until the photograph has loaded. Lighter values
-     make the top of every page lighter. */
-  --hero-tint: 40, 18, 47;
-  --hero-base: #28122f;
+     make the top of every page lighter; the text on it is white, so it has to stay
+     a fairly deep purple. --header-tint is the colour of the bar at the very top. */
+  --hero-tint: 108, 42, 108;
+  --hero-base: #6c2a6c;
+  --header-tint: 84, 32, 88;
   --ink: #1c1220;
   --muted: #655a6b;
   --line: #eadfe9;
@@ -166,7 +170,7 @@ small {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #fad3f6, #eaa9e4 50%, #d5c0f7);
+  background: linear-gradient(90deg, #ffe4fb, #ffc4f5 50%, #e3cdff);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -228,13 +232,13 @@ small {
 }
 
 .btn-ghost {
-  border-color: rgba(255, 255, 255, .32);
-  background: rgba(255, 255, 255, .06);
+  border-color: rgba(255, 255, 255, .5);
+  background: rgba(255, 255, 255, .1);
   color: #fff;
 }
 
 .btn-ghost:hover {
-  background: rgba(255, 255, 255, .14);
+  background: rgba(255, 255, 255, .2);
 }
 
 .btn-dark {
@@ -243,7 +247,7 @@ small {
 }
 
 .btn-dark:hover {
-  box-shadow: 0 14px 26px -14px rgba(34, 16, 43, .85);
+  box-shadow: 0 14px 26px -14px rgba(91, 35, 96, .8);
 }
 
 .btn-outline {
@@ -256,6 +260,15 @@ small {
   border-color: var(--brand-400);
 }
 
+/* On the purple header and page tops the main button is white. */
+.site-header .btn-primary,
+.hero .btn-primary,
+.page-banner .btn-primary {
+  background: #fff;
+  color: var(--brand-700);
+  box-shadow: 0 12px 26px -14px rgba(38, 10, 44, .7);
+}
+
 /* ----- Header ----------------------------------------------------------- */
 
 .site-header {
@@ -264,7 +277,7 @@ small {
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid rgba(255, 255, 255, .08);
-  background: rgba(34, 16, 43, .86);
+  background: rgba(var(--header-tint), .92);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   color: #fff;
@@ -397,7 +410,7 @@ small {
     gap: 1rem;
     padding: 1rem 1.25rem 1.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
-    background: var(--night-800);
+    background: rgb(var(--header-tint));
     box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .6);
   }
 
@@ -458,8 +471,8 @@ small {
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .82) 45%, rgba(var(--hero-tint), .46) 75%, rgba(var(--hero-tint), .1) 100%),
-    linear-gradient(180deg, rgba(var(--hero-tint), .5) 0%, rgba(var(--hero-tint), 0) 30%, rgba(var(--hero-tint), 0) 72%, rgba(var(--hero-tint), .4) 100%);
+    linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .84) 50%, rgba(var(--hero-tint), .58) 74%, rgba(var(--hero-tint), .14) 100%),
+    linear-gradient(180deg, rgba(var(--hero-tint), .35) 0%, rgba(var(--hero-tint), 0) 30%, rgba(var(--hero-tint), 0) 72%, rgba(var(--hero-tint), .28) 100%);
 }
 
 .hero-inner {
@@ -503,7 +516,7 @@ small {
   max-width: 34rem;
   margin-top: 1.1rem;
   font-size: clamp(1.02rem, 1.5vw, 1.18rem);
-  color: rgba(255, 255, 255, .88);
+  color: rgba(255, 255, 255, .92);
 }
 
 .hero-actions {
@@ -515,7 +528,7 @@ small {
 
 @media (max-width: 900px) {
   .hero-media::after {
-    background: linear-gradient(180deg, rgba(var(--hero-tint), .88) 0%, rgba(var(--hero-tint), .8) 62%, rgba(var(--hero-tint), .58) 100%);
+    background: linear-gradient(180deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .86) 62%, rgba(var(--hero-tint), .66) 100%);
   }
 
   .hero-inner {
@@ -540,13 +553,13 @@ small {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .78) 55%, rgba(var(--hero-tint), .58) 100%);
+  background: linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .82) 55%, rgba(var(--hero-tint), .6) 100%);
 }
 
 /* On narrow screens the text runs across the whole picture, so the tint is even. */
 @media (max-width: 900px) {
   .hero-bg::after {
-    background: linear-gradient(180deg, rgba(var(--hero-tint), .88) 0%, rgba(var(--hero-tint), .8) 100%);
+    background: linear-gradient(180deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .84) 100%);
   }
 }
 
@@ -560,7 +573,7 @@ small {
   max-width: 44rem;
   margin-top: .6rem;
   font-size: 1.06rem;
-  color: rgba(255, 255, 255, .8);
+  color: rgba(255, 255, 255, .9);
 }
 
 .breadcrumb {
@@ -569,7 +582,7 @@ small {
   gap: .45rem;
   margin-bottom: 1rem;
   font-size: .88rem;
-  color: rgba(255, 255, 255, .72);
+  color: rgba(255, 255, 255, .84);
 }
 
 .breadcrumb li + li::before {
@@ -696,7 +709,7 @@ small {
 }
 
 .eyebrow-light {
-  color: #f0c4ea;
+  color: #f9dcf5;
 }
 
 .section-title {
@@ -879,7 +892,7 @@ small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(180deg, rgba(13, 5, 18, .05) 25%, rgba(13, 5, 18, .9) 100%);
+  background: linear-gradient(180deg, rgba(59, 23, 64, .05) 18%, rgba(59, 23, 64, .8) 58%, rgba(59, 23, 64, .95) 100%);
 }
 
 .field-tile:hover img {
@@ -900,7 +913,7 @@ small {
 
 .field-tile .card-link {
   margin-top: .35rem;
-  color: #f3cdee;
+  color: #fbe3f8;
 }
 
 .capability-grid {

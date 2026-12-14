@@ -504,8 +504,8 @@ def wave_art() -> str:
   <ellipse cx="240" cy="186" rx="64" ry="176" fill="url(#wa-glow)"/>
   <rect x="224" y="52" width="32" height="268" rx="16" fill="url(#wa-converter)"/>
   {ports_markup}
-  <text x="368" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" fill-opacity=".62">سیگنال نوری</text>
-  <text x="112" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" fill-opacity=".62">سیگنال الکتریکی</text>
+  <text x="368" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" fill-opacity=".82">سیگنال نوری</text>
+  <text x="112" y="34" text-anchor="middle" font-size="13" font-weight="600" fill="#fff" fill-opacity=".82">سیگنال الکتریکی</text>
 </svg>"""
 
 
