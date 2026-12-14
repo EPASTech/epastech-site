@@ -13,10 +13,12 @@ from __future__ import annotations
 
 import argparse
 import datetime
+import functools
 import hashlib
 import html
 import json
 import math
+import posixpath
 import re
 import shutil
 import sys
@@ -35,6 +37,8 @@ LATIN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "012345
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOKEN_PATTERN = re.compile(r"\{\{\{\s*([\w.-]+)\s*\}\}\}|\{\{\s*([\w.-]+)\s*\}\}")
 LATIN_PARENTHESES_PATTERN = re.compile(r"\([A-Za-z0-9][A-Za-z0-9&+./,\- ]*\)")
+STYLESHEET_PATH = "assets/css/main.css"
+STYLESHEET_IMAGE_PATTERN = re.compile(r'url\("(\.\./img/[^"?#)]+)"\)')
 
 ICON_PATHS = {
     "activity": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
@@ -209,11 +213,46 @@ def is_external(url: str) -> bool:
     return url.startswith(("http://", "https://"))
 
 
+@functools.lru_cache(maxsize=None)
+def static_file_version(relative_path: str) -> str:
+    """Short fingerprint of a file in static/ (empty when there is no such file)."""
+    file_path = STATIC_DIR / relative_path
+    if not file_path.is_file():
+        return ""
+    return hashlib.sha1(file_path.read_bytes()).hexdigest()[:8]
+
+
+def with_version(url: str, relative_path: str) -> str:
+    """Add ?v=<fingerprint of the file> to a URL.
+
+    The address then changes whenever the file changes, so browsers and the CDN
+    stop showing the old picture as soon as a picture has been replaced.
+    """
+    version = static_file_version(relative_path)
+    return f"{url}?v={version}" if version else url
+
+
 def asset_url(root: str, path: str) -> str:
-    """URL of a file inside static/, or an external URL unchanged."""
+    """URL of a file inside static/ (with its fingerprint), or an external URL unchanged."""
     if is_external(path):
         return path
-    return root + quote(path.lstrip("/"))
+    relative_path = path.lstrip("/")
+    return with_version(root + quote(relative_path), relative_path)
+
+
+def fingerprint_stylesheet_images() -> None:
+    """Give the pictures used by the built stylesheet their ?v=<fingerprint> as well."""
+    stylesheet = OUTPUT_DIR / STYLESHEET_PATH
+    stylesheet_folder = posixpath.dirname(STYLESHEET_PATH)
+
+    def add_version(match: re.Match) -> str:
+        reference = match.group(1)
+        relative_path = posixpath.normpath(posixpath.join(stylesheet_folder, reference))
+        return f'url("{with_version(reference, relative_path)}")'
+
+    # Bytes in, bytes out: line endings stay exactly as they are.
+    source = stylesheet.read_bytes().decode("utf-8")
+    stylesheet.write_bytes(STYLESHEET_IMAGE_PATTERN.sub(add_version, source).encode("utf-8"))
 
 
 # --------------------------------------------------------------------------
@@ -553,9 +592,11 @@ class SiteGenerator:
 
     @staticmethod
     def compute_asset_version() -> str:
+        # Read from the built files: the stylesheet in dist/ already carries the
+        # fingerprints of its pictures, so replacing a picture changes this value too.
         digest = hashlib.sha1()
-        for relative_path in ("assets/css/main.css", "assets/js/main.js"):
-            digest.update((STATIC_DIR / relative_path).read_bytes())
+        for relative_path in (STYLESHEET_PATH, "assets/js/main.js"):
+            digest.update((OUTPUT_DIR / relative_path).read_bytes())
         return digest.hexdigest()[:8]
 
     @staticmethod
@@ -790,13 +831,14 @@ class SiteGenerator:
             payload = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
             scripts.append(f'<script type="application/ld+json">{payload}</script>')
 
+        share_image_path = share_image.lstrip("/")
         page_context = dict(context)
         page_context["page"] = {
             "title": title,
             "description": description,
             "canonical": self.absolute_url(path),
             "og_type": og_type,
-            "og_image": f"{self.base_url}/{share_image}",
+            "og_image": with_version(f"{self.base_url}/{share_image_path}", share_image_path),
             "robots_meta": robots_meta,
             "json_ld": "\n  ".join(scripts),
         }
@@ -1153,6 +1195,7 @@ def build(base_path: str = "") -> int:
     if OUTPUT_DIR.exists():
         shutil.rmtree(OUTPUT_DIR)
     shutil.copytree(STATIC_DIR, OUTPUT_DIR)
+    fingerprint_stylesheet_images()
 
     SiteGenerator(site, catalog, base_path).write_all()
     return len(list(OUTPUT_DIR.rglob("*.html")))

@@ -23,6 +23,11 @@
   --night-950: #0d0512;
   --night-900: #160a1c;
   --night-800: #22102b;
+  /* Colour laid over the photograph behind the page titles, as "R, G, B", and the
+     matching plain colour shown until the photograph has loaded. Lighter values
+     make the top of every page lighter. */
+  --hero-tint: 40, 18, 47;
+  --hero-base: #28122f;
   --ink: #1c1220;
   --muted: #655a6b;
   --line: #eadfe9;
@@ -161,7 +166,7 @@ small {
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, #f6c1f0, #dc8dd5 50%, #c3a6ee);
+  background: linear-gradient(90deg, #fad3f6, #eaa9e4 50%, #d5c0f7);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -259,7 +264,7 @@ small {
   z-index: 50;
   height: var(--header-height);
   border-bottom: 1px solid rgba(255, 255, 255, .08);
-  background: rgba(18, 8, 23, .84);
+  background: rgba(34, 16, 43, .86);
   -webkit-backdrop-filter: saturate(160%) blur(14px);
   backdrop-filter: saturate(160%) blur(14px);
   color: #fff;
@@ -392,7 +397,7 @@ small {
     gap: 1rem;
     padding: 1rem 1.25rem 1.5rem;
     border-bottom: 1px solid rgba(255, 255, 255, .1);
-    background: var(--night-900);
+    background: var(--night-800);
     box-shadow: 0 24px 40px -20px rgba(0, 0, 0, .6);
   }
 
@@ -420,7 +425,7 @@ small {
   isolation: isolate;
   overflow: hidden;
   margin-top: calc(-1 * var(--header-height));
-  background: var(--night-950);
+  background: var(--hero-base);
   color: #fff;
 }
 
@@ -447,14 +452,14 @@ small {
   mix-blend-mode: screen;
 }
 
-/* Darkens the side that carries the text (the right side in this layout). */
+/* Tints the side that carries the text (the right side in this layout). */
 .hero-media::after {
   content: "";
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(270deg, rgba(13, 5, 18, .95) 0%, rgba(13, 5, 18, .84) 36%, rgba(13, 5, 18, .3) 70%, rgba(13, 5, 18, .08) 100%),
-    linear-gradient(180deg, rgba(13, 5, 18, .6) 0%, rgba(13, 5, 18, 0) 30%, rgba(13, 5, 18, 0) 72%, rgba(13, 5, 18, .55) 100%);
+    linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .82) 45%, rgba(var(--hero-tint), .46) 75%, rgba(var(--hero-tint), .1) 100%),
+    linear-gradient(180deg, rgba(var(--hero-tint), .5) 0%, rgba(var(--hero-tint), 0) 30%, rgba(var(--hero-tint), 0) 72%, rgba(var(--hero-tint), .4) 100%);
 }
 
 .hero-inner {
@@ -462,28 +467,43 @@ small {
   align-items: center;
   min-height: clamp(35rem, 84vh, 46rem);
   padding-block: calc(var(--header-height) + clamp(2.5rem, 6vw, 4rem)) clamp(3rem, 7vw, 5rem);
+  container-type: inline-size;
 }
 
 .hero-copy {
-  max-width: 41rem;
+  max-width: 100%;
 }
 
+/* The slogan is set as two lines. Its size follows the width that is available
+   (cqi units; the first declaration serves browsers without them), so that the
+   first line, which is about 18 em long, stays on one line on every screen. */
 .hero h1 {
-  font-size: clamp(1.9rem, 4.4vw, 3.25rem);
+  font-size: clamp(1.05rem, calc(5.4vw - .25rem), 2.8rem);
+  font-size: clamp(1.05rem, 5.4cqi, 2.8rem);
   font-weight: 900;
   line-height: 1.5;
 }
 
-/* The second half of the slogan always starts on its own line. */
-.hero h1 .text-gradient {
+.hero-title-line {
   display: block;
+  width: fit-content;
+  max-width: 100%;
+  text-wrap: balance;
+}
+
+/* Very narrow screens cannot hold the first line at a readable size: there it
+   may wrap, in larger type. */
+@media (max-width: 339px) {
+  .hero h1 {
+    font-size: 1.35rem;
+  }
 }
 
 .hero-lead {
   max-width: 34rem;
   margin-top: 1.1rem;
   font-size: clamp(1.02rem, 1.5vw, 1.18rem);
-  color: rgba(255, 255, 255, .82);
+  color: rgba(255, 255, 255, .88);
 }
 
 .hero-actions {
@@ -495,7 +515,7 @@ small {
 
 @media (max-width: 900px) {
   .hero-media::after {
-    background: linear-gradient(180deg, rgba(13, 5, 18, .9) 0%, rgba(13, 5, 18, .74) 55%, rgba(13, 5, 18, .5) 100%);
+    background: linear-gradient(180deg, rgba(var(--hero-tint), .88) 0%, rgba(var(--hero-tint), .8) 62%, rgba(var(--hero-tint), .58) 100%);
   }
 
   .hero-inner {
@@ -513,9 +533,21 @@ small {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background:
-    linear-gradient(270deg, rgba(13, 5, 18, .95) 0%, rgba(22, 10, 28, .8) 55%, rgba(22, 10, 28, .62) 100%),
-    url("../img/hero-pcb-1000.webp") 50% 42% / cover no-repeat;
+  background: url("../img/hero-pcb-1000.webp") 50% 42% / cover no-repeat;
+}
+
+.hero-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(270deg, rgba(var(--hero-tint), .9) 0%, rgba(var(--hero-tint), .78) 55%, rgba(var(--hero-tint), .58) 100%);
+}
+
+/* On narrow screens the text runs across the whole picture, so the tint is even. */
+@media (max-width: 900px) {
+  .hero-bg::after {
+    background: linear-gradient(180deg, rgba(var(--hero-tint), .88) 0%, rgba(var(--hero-tint), .8) 100%);
+  }
 }
 
 .page-banner h1 {

@@ -6,7 +6,10 @@
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow eyebrow-light">{{ home.hero.eyebrow }}</p>
-      <h1>{{ home.hero.title }} <span class="text-gradient">{{ home.hero.titleHighlight }}</span></h1>
+      <h1>
+        <span class="hero-title-line">{{ home.hero.title }}</span>
+        <span class="hero-title-line text-gradient">{{ home.hero.titleHighlight }}</span>
+      </h1>
       <p class="hero-lead">{{ home.hero.text }}</p>
       <div class="hero-actions">
         <a class="btn btn-primary" href="{{ nav.products }}">مشاهده محصولات {{{ icon.arrow-left }}}</a>

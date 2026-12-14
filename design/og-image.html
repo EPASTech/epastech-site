@@ -16,7 +16,7 @@
     width: 1200px;
     height: 630px;
     overflow: hidden;
-    background: #0d0512;
+    background: #28122f;
     color: #fff;
     font-family: "Vazirmatn", sans-serif;
   }
@@ -25,14 +25,13 @@
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(270deg, rgba(13, 5, 18, .96) 0%, rgba(13, 5, 18, .86) 45%, rgba(13, 5, 18, .25) 100%),
-      linear-gradient(180deg, rgba(13, 5, 18, .5), rgba(13, 5, 18, 0) 35%, rgba(13, 5, 18, .55));
+      linear-gradient(270deg, rgba(40, 18, 47, .92) 0%, rgba(40, 18, 47, .84) 60%, rgba(40, 18, 47, .5) 100%),
+      linear-gradient(180deg, rgba(40, 18, 47, .4), rgba(40, 18, 47, 0) 35%, rgba(40, 18, 47, .45));
   }
   .copy {
     position: absolute;
     inset-block: 0;
-    inset-inline-start: 72px;
-    width: 680px;
+    inset-inline: 72px;
     display: flex;
     flex-direction: column;
     justify-content: center;
@@ -40,10 +39,11 @@
   .brand { display: flex; align-items: center; gap: 22px; }
   .emblem { height: 104px; width: auto; }
   .wordmark { height: 62px; width: auto; }
-  h1 { margin: 40px 0 0; font-size: 50px; font-weight: 900; line-height: 1.55; }
-  .accent { display: block; color: #eeb5e7; }
-  .name { margin: 16px 0 0; font-size: 27px; font-weight: 500; color: rgba(255, 255, 255, .84); }
-  .domain { margin: 26px 0 0; font-size: 25px; font-weight: 700; color: #eeb5e7; text-align: right; }
+  h1 { margin: 40px 0 0; font-size: 52px; font-weight: 900; line-height: 1.55; }
+  h1 span { display: block; white-space: nowrap; }
+  .accent { color: #f0bdea; }
+  .name { margin: 16px 0 0; font-size: 27px; font-weight: 500; color: rgba(255, 255, 255, .86); }
+  .domain { margin: 26px 0 0; font-size: 25px; font-weight: 700; color: #f0bdea; text-align: right; }
 </style>
 </head>
 <body>
@@ -55,7 +55,10 @@
       <img class="emblem" src="../static/assets/img/logo-emblem.png" alt="">
       <img class="wordmark" src="../static/assets/img/logo-wordmark-white.png" alt="">
     </div>
-    <h1>از دانش مهندسی تا خلق فناوری‌های پیشرفته <span class="accent">با شرکت فناوری EPAS</span></h1>
+    <h1>
+      <span>از دانش مهندسی تا خلق فناوری‌های پیشرفته</span>
+      <span class="accent">با شرکت فناوری ایپاس</span>
+    </h1>
     <p class="name">شرکت الکترو پرتو افزار آزمایی سبلان</p>
     <p class="domain" dir="ltr">epastech.ir</p>
   </div>
