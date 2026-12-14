@@ -4,5 +4,8 @@ dist/
 # Local preview screenshots and browser profile
 _preview/
 
+# Output of tools/disable-cloudflare-ech.ps1
+tools/cloudflare-settings-result.txt
+
 __pycache__/
 *.pyc

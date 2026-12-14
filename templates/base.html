@@ -22,7 +22,16 @@
   <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
   <link rel="preload" href="{{ root }}assets/fonts/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}assets/css/main.css?v={{ asset_version }}">
-  <script>document.documentElement.classList.add("js");</script>
+  <script>
+    // "js" enables the scroll-reveal styles. If the main script has not started within
+    // four seconds (slow or interrupted connection), drop it again so no content stays hidden.
+    document.documentElement.classList.add("js");
+    window.setTimeout(function () {
+      if (!window.epasScriptStarted) {
+        document.documentElement.classList.remove("js");
+      }
+    }, 4000);
+  </script>
   {{{ page.json_ld }}}
 </head>
 <body>

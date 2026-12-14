@@ -1,6 +1,10 @@
 (function () {
   "use strict";
 
+  // Tells the inline safety timer in the page head that this script is running.
+  window.epasScriptStarted = true;
+  document.documentElement.classList.add("js");
+
   // ----- Mobile navigation ------------------------------------------------
 
   var navToggle = document.querySelector("[data-nav-toggle]");
