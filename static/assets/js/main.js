@@ -61,12 +61,24 @@
 
   // ----- Pause artwork animations while they are off screen -----------------
 
-  var animatedArtworks = Array.prototype.slice.call(document.querySelectorAll(".hero-art, .wave-art"));
+  // .hero-light is animated by SVG itself (pauseAnimations), .wave-art by CSS (.is-paused).
+  var animatedArtworks = Array.prototype.slice.call(document.querySelectorAll(".hero-light, .wave-art"));
+
+  function setArtworkPaused(artwork, isPaused) {
+    artwork.classList.toggle("is-paused", isPaused);
+    if (typeof artwork.pauseAnimations === "function") {
+      if (isPaused) {
+        artwork.pauseAnimations();
+      } else {
+        artwork.unpauseAnimations();
+      }
+    }
+  }
 
   if ("IntersectionObserver" in window) {
     var artworkObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        entry.target.classList.toggle("is-paused", !entry.isIntersecting);
+        setArtworkPaused(entry.target, !entry.isIntersecting);
       });
     });
     animatedArtworks.forEach(function (artwork) {

@@ -85,6 +85,10 @@ ICON_PATHS = {
     "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
     "message": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
     "monitor": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
+    "package": (
+        '<path d="m16.5 9.4-9-5.2"/><path d="M21 16V8a2 2 0 0 0-1-1.7l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8'
+        'a2 2 0 0 0 1 1.7l7 4a2 2 0 0 0 2 0l7-4a2 2 0 0 0 1-1.7z"/><path d="M3.3 7 12 12l8.7-5"/><path d="M12 22V12"/>'
+    ),
     "phone": (
         '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6'
         "A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8"
@@ -240,12 +244,22 @@ def validate_site(site: dict) -> None:
     base_url = str(site.get("baseUrl", ""))
     if not base_url.startswith("https://"):
         raise BuildError("site.json: 'baseUrl' must start with https://")
-    for key in ("name", "legalName", "shortName", "description"):
-        if not str(site.get("company", {}).get(key, "")).strip():
+    company = site.get("company", {})
+    for key in ("name", "legalName", "shortName", "englishName", "slogan", "description", "logo"):
+        if not str(company.get(key, "")).strip():
             raise BuildError(f"site.json: company.{key} is required")
-    logo = str(site["company"].get("logo", "")).strip()
-    if logo:
-        require_static_file(logo, "site.json, company.logo")
+    require_static_file(company["logo"], "site.json, company.logo")
+    if company.get("wordmark"):
+        require_static_file(company["wordmark"], "site.json, company.wordmark")
+
+    hero = site["home"]["hero"]
+    require_static_file(hero["image"], "site.json, home.hero.image")
+    require_static_file(hero["imageSmall"], "site.json, home.hero.imageSmall")
+    for tile in site["home"]["fields"]["tiles"]:
+        require_static_file(tile["image"], f"site.json, field tile '{tile.get('id', '')}'")
+    require_static_file(site["aboutPage"]["logoImage"], "site.json, aboutPage.logoImage")
+    if not site.get("capabilities", {}).get("items"):
+        raise BuildError("site.json: capabilities.items must list at least one item")
 
 
 def validate_catalog(catalog: dict) -> None:
@@ -313,21 +327,64 @@ def render_template(template_name: str, context: dict) -> str:
 # Inline artwork
 # --------------------------------------------------------------------------
 
-def logo_mark(unique_id: str) -> str:
-    gradient_id = f"logo-gradient-{unique_id}"
-    return f"""<svg class="logo-mark" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+def png_size(relative_path: str) -> tuple[int, int]:
+    """Pixel size of a PNG in static/ (read from its header), for width/height attributes."""
+    header = (STATIC_DIR / relative_path).read_bytes()[:24]
+    return int.from_bytes(header[16:20], "big"), int.from_bytes(header[20:24], "big")
+
+
+def hero_light() -> str:
+    """Animated light for the home page photo.
+
+    Glowing photons travel along traces and via rows that are visible in the picture.
+    Coordinates are in the photo's 900 x 600 frame, and the SVG is fitted exactly like the
+    photo (cover, centred), so the two stay aligned at every screen size.
+    """
+    paths = {
+        "via-row": (
+            "M73 303L88 333 108 367 127 400 145 443 166 473 211 488 267 502 313 497 358 479 "
+            "470 433 553 400 633 368 713 337"
+        ),
+        "long-trace": "M60 210L105 300 205 510 250 600",
+        "pour-top": "M152 203L305 135 342 140 388 182 450 172",
+        "pour-lower": "M450 400L700 304 760 302 828 323 900 298",
+        "pour-corner": "M693 0L756 100 792 113 900 70",
+    }
+    # (path, seconds for one run, start offsets in seconds)
+    photons = [
+        ("via-row", 12, (0, 4, 8)),
+        ("long-trace", 9, (1.5, 6)),
+        ("pour-top", 8, (0.8, 4.8)),
+        ("pour-lower", 9, (2.2, 6.7)),
+        ("pour-corner", 7, (0.4, 3.9)),
+    ]
+    comet = [(10, 1.0, 0.0), (7, 0.5, 0.12), (5, 0.28, 0.24)]  # radius, opacity, lag in seconds
+
+    path_markup = "\n    ".join(f'<path id="hl-{name}" d="{data}"/>' for name, data in paths.items())
+    circles = []
+    for name, duration, offsets in photons:
+        for offset in offsets:
+            for radius, opacity, lag in comet:
+                begin = lag - offset - duration  # always negative: already under way at load
+                circles.append(
+                    f'<circle r="{radius}" fill="url(#hl-photon)" opacity="{opacity}">'
+                    f'<animateMotion dur="{duration}s" begin="{begin:g}s" repeatCount="indefinite">'
+                    f'<mpath href="#hl-{name}"/></animateMotion></circle>'
+                )
+    circle_markup = "\n    ".join(circles)
+    return f"""<svg class="hero-light" viewBox="0 0 900 600" preserveAspectRatio="xMidYMid slice" focusable="false" data-smil>
   <defs>
-    <linearGradient id="{gradient_id}" x1="4" y1="2" x2="44" y2="46" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset=".55" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#8b5cf6"/>
-    </linearGradient>
+    <radialGradient id="hl-photon">
+      <stop offset="0" stop-color="#fff"/>
+      <stop offset=".22" stop-color="#ffe3fc" stop-opacity=".95"/>
+      <stop offset=".55" stop-color="#e58bdc" stop-opacity=".4"/>
+      <stop offset="1" stop-color="#a04598" stop-opacity="0"/>
+    </radialGradient>
+    {path_markup}
   </defs>
-  <rect width="48" height="48" rx="13" fill="url(#{gradient_id})"/>
-  <path d="M14 13v22M14 13h13M14 24h17M14 35h13" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="33.5" cy="13" r="2.7" fill="#fff"/>
-  <circle cx="37.5" cy="24" r="2.7" fill="#fff"/>
-  <circle cx="33.5" cy="35" r="2.7" fill="#fff"/>
+  <g class="hero-photons">
+    {circle_markup}
+  </g>
 </svg>"""
 
 
@@ -358,9 +415,9 @@ def square_path(start_x: float, end_x: float, center_y: float, amplitude: float,
 def wave_art() -> str:
     """Optical sine waves entering a converter and leaving as digital pulses."""
     rows = [
-        {"y": 104, "color": "#f472b6", "wavelength": 44, "amplitude": 22, "period": 40},
-        {"y": 186, "color": "#a78bfa", "wavelength": 64, "amplitude": 26, "period": 60},
-        {"y": 268, "color": "#60a5fa", "wavelength": 92, "amplitude": 22, "period": 88},
+        {"y": 104, "color": "#f5a9ec", "wavelength": 44, "amplitude": 22, "period": 40},
+        {"y": 186, "color": "#d28be0", "wavelength": 64, "amplitude": 26, "period": 60},
+        {"y": 268, "color": "#ab9bf0", "wavelength": 92, "amplitude": 22, "period": 88},
     ]
     optical, electrical, ports = [], [], []
     for index, row in enumerate(rows):
@@ -372,8 +429,8 @@ def wave_art() -> str:
             f'<path class="flow flow-wave{delay}" d="{sine}" stroke="#fff" stroke-opacity=".9" stroke-width="2.4"/>'
         )
         electrical.append(
-            f'<path d="{square}" stroke="#22d3ee" stroke-opacity=".55" stroke-width="2.2"/>'
-            f'<path class="flow flow-wave{delay}" d="{square}" stroke="#a5f3fc" stroke-width="2.2"/>'
+            f'<path d="{square}" stroke="#f3d3ef" stroke-opacity=".45" stroke-width="2.2"/>'
+            f'<path class="flow flow-wave{delay}" d="{square}" stroke="#ffffff" stroke-width="2.2"/>'
         )
         ports.append(f'<circle cx="240" cy="{row["y"]}" r="4.5" fill="#fff"/>')
 
@@ -392,13 +449,13 @@ def wave_art() -> str:
       <rect width="480" height="360" fill="url(#wa-fade-gradient)"/>
     </mask>
     <linearGradient id="wa-converter" x1="0" y1="52" x2="0" y2="320" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#22d3ee"/>
-      <stop offset=".5" stop-color="#3b82f6"/>
-      <stop offset="1" stop-color="#8b5cf6"/>
+      <stop offset="0" stop-color="#d877cf"/>
+      <stop offset=".5" stop-color="#a04598"/>
+      <stop offset="1" stop-color="#7c52a0"/>
     </linearGradient>
     <radialGradient id="wa-glow" cx="240" cy="186" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(240 186) scale(64 176) translate(-240 -186)">
-      <stop offset="0" stop-color="#60a5fa" stop-opacity=".5"/>
-      <stop offset="1" stop-color="#60a5fa" stop-opacity="0"/>
+      <stop offset="0" stop-color="#c76abf" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#c76abf" stop-opacity="0"/>
     </radialGradient>
   </defs>
   <g mask="url(#wa-fade)" stroke-linecap="round" stroke-linejoin="round">
@@ -548,14 +605,18 @@ class SiteGenerator:
                 f'{icon("phone")} {phone_display(first_phone)}</a>'
             )
 
-        logo_path = str(self.company.get("logo", "")).strip()
-        if logo_path:
-            logo_url = escape(asset_url(root, logo_path))
-            logo_header = f'<img class="logo-mark logo-mark-image" src="{logo_url}" alt="">'
-            logo_footer = logo_header
-        else:
-            logo_header = logo_mark("header")
-            logo_footer = logo_mark("footer")
+        logo_width, logo_height = png_size(self.company["logo"])
+        brand_logo = (
+            f'<img class="logo-mark" src="{escape(asset_url(root, self.company["logo"]))}" alt="" '
+            f'width="{logo_width}" height="{logo_height}">'
+        )
+        footer_wordmark = ""
+        if self.company.get("wordmark"):
+            wordmark_width, wordmark_height = png_size(self.company["wordmark"])
+            footer_wordmark = (
+                f'<img class="brand-wordmark" src="{escape(asset_url(root, self.company["wordmark"]))}" '
+                f'alt="{escape(self.company["shortName"])}" width="{wordmark_width}" height="{wordmark_height}">'
+            )
 
         context = {
             "root": root,
@@ -566,8 +627,9 @@ class SiteGenerator:
             "nav_items": "\n".join(nav_items),
             "footer_links": "\n".join(footer_links),
             "footer_contact": footer_contact,
-            "logo_header": logo_header,
-            "logo_footer": logo_footer,
+            "capabilities": self.site["capabilities"],
+            "brand_logo": brand_logo,
+            "footer_wordmark": footer_wordmark,
             "icon": {name: icon(name) for name in ICON_PATHS},
             "year": self.year_label,
             "domain": self.base_url.split("://", 1)[1],
@@ -611,9 +673,14 @@ class SiteGenerator:
             "@context": "https://schema.org",
             "@type": "Organization",
             "name": self.company["legalName"],
-            "alternateName": self.company["shortName"],
+            "alternateName": [
+                self.company["name"],
+                self.company["englishName"],
+                self.company["shortName"],
+            ],
+            "slogan": self.company["slogan"],
             "url": self.absolute_url(""),
-            "logo": f"{self.base_url}/assets/img/apple-touch-icon.png",
+            "logo": f"{self.base_url}/assets/img/favicon-192.png",
             "description": self.company["description"],
         }
         if self.phones:
@@ -640,40 +707,30 @@ class SiteGenerator:
         cleaned = path.strip("/")
         return f"{self.base_url}/{cleaned}/" if cleaned else f"{self.base_url}/"
 
-    def field_cards(self, urls: dict) -> str:
-        cards = []
-        for index, field in enumerate(self.site["home"]["fields"]["items"]):
-            field_id = field.get("id", "")
-            points = "\n".join(
-                f"<li>{icon('check')}<span>{escape(point)}</span></li>"
-                for point in field.get("points", [])
-            )
-            link = ""
-            if field_id in self.categories:
-                href = f"{urls['products']}?cat={quote(field_id)}"
-                link = f'<a class="card-link" href="{href}">محصولات این حوزه {icon("arrow-left")}</a>'
-            cards.append(
-                f'<article class="field-card reveal" data-field="{escape(field_id)}" '
-                f'style="--reveal-delay: {index * 90}ms">\n'
-                f'  <span class="icon-badge">{icon(field["icon"])}</span>\n'
-                f'  <h3>{escape(field["title"])}</h3>\n'
-                f'  <p>{escape(field["text"])}</p>\n'
-                f'  <ul class="check-list">\n{points}\n</ul>\n'
-                f"  {link}\n"
+    def field_tiles(self, urls: dict, root: str) -> str:
+        tiles = []
+        for index, tile in enumerate(self.site["home"]["fields"]["tiles"]):
+            tile_id = tile.get("id", "")
+            href = urls["products"]
+            if tile_id in self.categories:
+                href = f"{urls['products']}?cat={quote(tile_id)}"
+            tiles.append(
+                f'<article class="field-tile reveal" style="--reveal-delay: {index * 90}ms">\n'
+                f'  <img src="{escape(asset_url(root, tile["image"]))}" alt="" width="1100" height="688" '
+                'loading="lazy" decoding="async">\n'
+                f'  <h3><a href="{href}">{escape(tile["title"])}</a></h3>\n'
+                f'  <span class="card-link" aria-hidden="true">محصولات این حوزه {icon("arrow-left")}</span>\n'
                 "</article>"
             )
-        return "\n".join(cards)
+        return "\n".join(tiles)
 
-    def value_items(self) -> str:
-        items = []
-        for value in self.site["home"]["values"]["items"]:
-            items.append(
-                "<li>\n"
-                f'  <span class="icon-badge icon-badge-soft">{icon(value["icon"])}</span>\n'
-                f'  <div><h3>{escape(value["title"])}</h3><p>{escape(value["text"])}</p></div>\n'
-                "</li>"
-            )
-        return "\n".join(items)
+    def capability_items(self) -> str:
+        return "\n".join(
+            f'<li class="reveal" style="--reveal-delay: {(index % 3) * 90}ms">'
+            f'<span class="icon-badge icon-badge-soft">{icon(item["icon"])}</span>'
+            f'<span>{rich_text(item["text"])}</span></li>'
+            for index, item in enumerate(self.site["capabilities"]["items"])
+        )
 
     def category_badge(self, product: dict) -> str:
         category = self.categories[product["category"]]
@@ -755,23 +812,27 @@ class SiteGenerator:
     def write_home(self) -> None:
         root = ""
         context = self.common_context(root, "home")
+        hero = self.site["home"]["hero"]
         featured = [product for product in self.products if product.get("featured")]
         if not featured:
             featured = self.products
         context.update({
-            "hero_art": (TEMPLATE_DIR / "partials/hero-art.svg").read_text(encoding="utf-8"),
-            "field_cards": self.field_cards(context["nav"]),
+            "hero_image": asset_url(root, hero["image"]),
+            "hero_image_small": asset_url(root, hero["imageSmall"]),
+            "hero_light": hero_light(),
+            "field_tiles": self.field_tiles(context["nav"], root),
+            "capability_items": self.capability_items(),
             "featured_cards": "\n".join(
                 self.product_card(product, root, "h3", index)
                 for index, product in enumerate(featured[:3])
             ),
-            "value_items": self.value_items(),
+            "about_approach": rich_text(self.site["aboutPage"]["approach"]),
             "wave_art": wave_art(),
         })
         self.write_page(
             path="",
             template="home.html",
-            title=f'{self.company["name"]} | {self.company["tagline"]}',
+            title=f'{self.company["name"]} | {self.company["englishName"]}',
             description=self.company["description"],
             context=context,
             json_ld=[self.organization_json_ld()],
@@ -945,12 +1006,6 @@ class SiteGenerator:
         root = "../"
         page = self.site["aboutPage"]
         context = self.common_context(root, "about")
-        specialty_items = "\n".join(
-            f'<li class="reveal" style="--reveal-delay: {(index % 3) * 90}ms">'
-            f'<span class="icon-badge icon-badge-soft">{icon(item["icon"])}</span>'
-            f'<span>{rich_text(item["text"])}</span></li>'
-            for index, item in enumerate(page["specialties"]["items"])
-        )
         context.update({
             "about": page,
             "page_banner": self.page_banner(
@@ -958,12 +1013,12 @@ class SiteGenerator:
                 [("خانه", context["nav"]["home"]), (page["title"], None)],
             ),
             "about_intro": "\n".join(f"<p>{rich_text(text)}</p>" for text in page["intro"]),
-            "specialty_items": specialty_items,
+            "about_logo": asset_url(root, page["logoImage"]),
+            "capability_items": self.capability_items(),
             "about_approach": rich_text(page["approach"]),
             "vision_paragraphs": "\n".join(
                 f"<p>{rich_text(text)}</p>" for text in page["vision"]["paragraphs"]
             ),
-            "wave_art": wave_art(),
         })
         self.write_page(
             path="about",

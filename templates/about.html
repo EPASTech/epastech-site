@@ -3,12 +3,12 @@
 <section class="section">
   <div class="container split">
     <div class="prose reveal">
-      <p class="eyebrow">معرفی شرکت</p>
+      <p class="eyebrow">{{ company.englishName }}</p>
       <h2 class="section-title">{{ about.introTitle }}</h2>
       {{{ about_intro }}}
     </div>
-    <div class="wave-panel reveal" aria-hidden="true">
-      {{{ wave_art }}}
+    <div class="logo-card reveal">
+      <img src="{{ about_logo }}" alt="لوگوی {{ company.name }}" width="640" height="640" loading="lazy" decoding="async">
     </div>
   </div>
 </section>
@@ -16,10 +16,10 @@
 <section class="section section-soft">
   <div class="container">
     <header class="section-head center reveal">
-      <h2 class="section-title">{{ about.specialties.title }}</h2>
+      <h2 class="section-title">{{ capabilities.title }}</h2>
     </header>
-    <ul class="specialty-grid">
-      {{{ specialty_items }}}
+    <ul class="capability-grid">
+      {{{ capability_items }}}
     </ul>
   </div>
 </section>

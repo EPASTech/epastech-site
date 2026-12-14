@@ -1,5 +1,8 @@
 <section class="hero">
-  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-media" aria-hidden="true">
+    <img class="hero-photo" src="{{ hero_image }}" srcset="{{ hero_image_small }} 1000w, {{ hero_image }} 2000w" sizes="100vw" alt="" width="2000" height="1333" fetchpriority="high">
+    {{{ hero_light }}}
+  </div>
   <div class="container hero-inner">
     <div class="hero-copy">
       <p class="eyebrow eyebrow-light">{{ home.hero.eyebrow }}</p>
@@ -9,9 +12,6 @@
         <a class="btn btn-primary" href="{{ nav.products }}">مشاهده محصولات {{{ icon.arrow-left }}}</a>
         <a class="btn btn-ghost" href="{{ nav.contact }}">تماس با ما</a>
       </div>
-    </div>
-    <div class="hero-visual" aria-hidden="true">
-      {{{ hero_art }}}
     </div>
   </div>
 </section>
@@ -23,9 +23,14 @@
       <h2 class="section-title">{{ home.fields.title }}</h2>
       <p class="section-lead">{{ home.fields.text }}</p>
     </header>
-    <div class="grid grid-2">
-      {{{ field_cards }}}
+    <div class="field-tiles">
+      {{{ field_tiles }}}
     </div>
+
+    <h3 class="subsection-title reveal">{{ capabilities.title }}</h3>
+    <ul class="capability-grid">
+      {{{ capability_items }}}
+    </ul>
   </div>
 </section>
 
@@ -51,9 +56,7 @@
       <p class="eyebrow">{{ home.aboutTeaser.eyebrow }}</p>
       <h2 class="section-title">{{ home.aboutTeaser.title }}</h2>
       <p class="section-lead">{{ home.aboutTeaser.text }}</p>
-      <ul class="value-list">
-        {{{ value_items }}}
-      </ul>
+      <p class="statement statement-compact">{{{ about_approach }}}</p>
       <a class="btn btn-dark" href="{{ nav.about }}">بیشتر درباره ما {{{ icon.arrow-left }}}</a>
     </div>
     <div class="wave-panel reveal" aria-hidden="true">

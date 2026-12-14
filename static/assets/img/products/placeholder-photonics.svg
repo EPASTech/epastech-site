@@ -1,40 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600">
+  <!-- Neutral stand-in until a real product photograph is supplied. -->
   <defs>
     <linearGradient id="pp-background" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#f7f3ff"/>
-      <stop offset="1" stop-color="#e6dcfd"/>
+      <stop offset="0" stop-color="#faf5fa"/>
+      <stop offset="1" stop-color="#e9dcef"/>
     </linearGradient>
-    <linearGradient id="pp-ink" x1="270" y1="170" x2="530" y2="410" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#8b5cf6"/>
-      <stop offset="1" stop-color="#ec4899"/>
-    </linearGradient>
-    <linearGradient id="pp-glass" x1="400" y1="170" x2="400" y2="410" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#ffffff"/>
-      <stop offset="1" stop-color="#f1eaff"/>
-    </linearGradient>
+    <pattern id="pp-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.6" fill="#7c52a0" fill-opacity=".14"/>
+    </pattern>
   </defs>
   <rect width="800" height="600" fill="url(#pp-background)"/>
-
-  <g fill="none" stroke="#cdbdf7" stroke-width="2">
-    <circle cx="400" cy="310" r="170"/>
-    <circle cx="400" cy="310" r="230" stroke-dasharray="4 12"/>
+  <rect width="800" height="600" fill="url(#pp-dots)"/>
+  <circle cx="400" cy="300" r="118" fill="#ffffff" fill-opacity=".8"/>
+  <g transform="translate(400 300) scale(6) translate(-12 -12)" fill="none" stroke="#7c52a0" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M11 3.5c3 3.5 3 13.5 0 17c-3-3.5-3-13.5 0-17z"/>
+    <path d="M2 8h6.6M2 12h6.8M2 16h6.6"/>
+    <path d="M13.3 8 22 12l-8.7 4M13.4 12H22"/>
   </g>
-
-  <!-- Incoming beam -->
-  <path d="M60 352 335 290" stroke="#6d28d9" stroke-width="7" stroke-linecap="round"/>
-
-  <!-- Dispersed spectrum -->
-  <g stroke-width="7" stroke-linecap="round">
-    <path d="M465 290 740 236" stroke="#22d3ee"/>
-    <path d="M465 290 740 282" stroke="#3b82f6"/>
-    <path d="M465 290 740 328" stroke="#8b5cf6"/>
-    <path d="M465 290 740 374" stroke="#ec4899"/>
-    <path d="M465 290 740 420" stroke="#f59e0b"/>
-  </g>
-
-  <!-- Prism -->
-  <path d="M400 170 530 410H270Z" fill="url(#pp-glass)" stroke="url(#pp-ink)" stroke-width="6" stroke-linejoin="round"/>
-  <path d="M335 290H465" stroke="#c4b5fd" stroke-width="5" stroke-linecap="round" stroke-dasharray="2 12"/>
-  <circle cx="335" cy="290" r="7" fill="#6d28d9"/>
-  <circle cx="465" cy="290" r="7" fill="#8b5cf6"/>
 </svg>

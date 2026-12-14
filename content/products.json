@@ -1,7 +1,7 @@
 {
   "categories": [
     { "id": "electronics", "title": "الکترونیک" },
-    { "id": "photonics", "title": "فتونیک" }
+    { "id": "photonics", "title": "فوتونیک" }
   ],
 
   "products": [

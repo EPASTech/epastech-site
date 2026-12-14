@@ -9,3 +9,6 @@ tools/cloudflare-settings-result.txt
 
 __pycache__/
 *.pyc
+
+# Downloaded originals of the stock photographs (see CREDITS.md)
+design/photo-sources/

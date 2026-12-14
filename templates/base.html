@@ -17,8 +17,9 @@
   <meta property="og:image" content="{{ page.og_image }}">
   <meta name="twitter:card" content="summary_large_image">
 
-  <meta name="theme-color" content="#0a1022">
-  <link rel="icon" href="{{ root }}assets/img/favicon.svg" type="image/svg+xml">
+  <meta name="theme-color" content="#160a1c">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ root }}assets/img/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="{{ root }}assets/img/favicon-192.png">
   <link rel="apple-touch-icon" href="{{ root }}assets/img/apple-touch-icon.png">
   <link rel="preload" href="{{ root }}assets/fonts/vazirmatn-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="{{ root }}assets/css/main.css?v={{ asset_version }}">
@@ -41,10 +42,10 @@
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="{{ nav.home }}" aria-label="{{ company.name }} — صفحه اصلی">
-        {{{ logo_header }}}
+        {{{ brand_logo }}}
         <span class="brand-text">
-          <span class="brand-latin" dir="ltr">{{ company.shortName }}</span>
           <span class="brand-name">{{ company.name }}</span>
+          <span class="brand-latin" dir="ltr">{{ company.englishName }}</span>
         </span>
       </a>
 
@@ -71,12 +72,10 @@
     <div class="container footer-grid">
       <div class="footer-brand">
         <a class="brand" href="{{ nav.home }}" aria-label="{{ company.name }} — صفحه اصلی">
-          {{{ logo_footer }}}
-          <span class="brand-text">
-            <span class="brand-latin" dir="ltr">{{ company.shortName }}</span>
-            <span class="brand-name">{{ company.name }}</span>
-          </span>
+          {{{ brand_logo }}}
+          {{{ footer_wordmark }}}
         </a>
+        <p class="footer-slogan">{{ company.slogan }}</p>
         <p>{{ company.description }}</p>
       </div>
 
