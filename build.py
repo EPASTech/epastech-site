@@ -34,8 +34,10 @@ PERSIAN_DIGITS = str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹")
 LATIN_DIGITS = str.maketrans("۰۱۲۳۴۵۶۷۸۹٠١٢٣٤٥٦٧٨٩", "01234567890123456789")
 SLUG_PATTERN = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 TOKEN_PATTERN = re.compile(r"\{\{\{\s*([\w.-]+)\s*\}\}\}|\{\{\s*([\w.-]+)\s*\}\}")
+LATIN_PARENTHESES_PATTERN = re.compile(r"\([A-Za-z0-9][A-Za-z0-9&+./,\- ]*\)")
 
 ICON_PATHS = {
+    "activity": '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
     "arrow-left": '<path d="M19 12H5"/><path d="m12 19-7-7 7-7"/>',
     "check": '<path d="M20 6 9 17l-5-5"/>',
     "clock": '<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',
@@ -82,6 +84,7 @@ ICON_PATHS = {
     ),
     "menu": '<path d="M4 6h16M4 12h16M4 18h16"/>',
     "message": '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+    "monitor": '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
     "phone": (
         '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6'
         "A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8"
@@ -96,8 +99,16 @@ ICON_PATHS = {
         '<path d="M10.5 4.5 3 18.5h15z"/><path d="M1 14.2 6.3 12.4"/>'
         '<path d="M14.6 12 22.5 9.4"/><path d="M15.6 14h6.9"/><path d="M16.7 16 22.5 18.6"/>'
     ),
+    "router": (
+        '<rect x="2" y="14" width="20" height="7" rx="2"/><path d="M6 17.5h.01M10 17.5h.01"/>'
+        '<path d="M16 14v-4"/><path d="M13.2 7.5a4 4 0 0 1 5.6 0"/><path d="M10.8 5a7.4 7.4 0 0 1 10.4 0"/>'
+    ),
     "search": '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
     "send": '<path d="m22 2-7 20-4-9-9-4 20-7z"/><path d="M22 2 11 13"/>',
+    "server": (
+        '<rect x="2" y="3" width="20" height="7" rx="2"/><rect x="2" y="14" width="20" height="7" rx="2"/>'
+        '<path d="M6 6.5h.01M6 17.5h.01"/>'
+    ),
     "target": (
         '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/>'
         '<circle cx="12" cy="12" r="2"/>'
@@ -131,6 +142,23 @@ def to_persian_digits(text: object) -> str:
 
 def to_latin_digits(text: object) -> str:
     return str(text).translate(LATIN_DIGITS)
+
+
+def rich_text(text: object) -> str:
+    """Escaped text for a Persian paragraph that contains English in parentheses.
+
+    A phrase such as "(Industrial PC & Mini PC)" is marked as left-to-right, so its
+    parentheses stay on the correct sides even when the phrase wraps onto two lines.
+    """
+    source = str(text)
+    parts = []
+    position = 0
+    for match in LATIN_PARENTHESES_PATTERN.finditer(source):
+        parts.append(escape(source[position:match.start()]))
+        parts.append(f'<span dir="ltr">{escape(match.group(0))}</span>')
+        position = match.end()
+    parts.append(escape(source[position:]))
+    return "".join(parts)
 
 
 def gregorian_to_jalali(year: int, month: int, day: int) -> tuple[int, int, int]:
@@ -636,18 +664,6 @@ class SiteGenerator:
             )
         return "\n".join(cards)
 
-    def value_cards(self) -> str:
-        cards = []
-        for index, value in enumerate(self.site["home"]["values"]["items"]):
-            cards.append(
-                f'<article class="value-card reveal" style="--reveal-delay: {index * 90}ms">\n'
-                f'  <span class="icon-badge icon-badge-soft">{icon(value["icon"])}</span>\n'
-                f'  <h3>{escape(value["title"])}</h3>\n'
-                f'  <p>{escape(value["text"])}</p>\n'
-                "</article>"
-            )
-        return "\n".join(cards)
-
     def value_items(self) -> str:
         items = []
         for value in self.site["home"]["values"]["items"]:
@@ -929,21 +945,31 @@ class SiteGenerator:
         root = "../"
         page = self.site["aboutPage"]
         context = self.common_context(root, "about")
+        specialty_items = "\n".join(
+            f'<li class="reveal" style="--reveal-delay: {(index % 3) * 90}ms">'
+            f'<span class="icon-badge icon-badge-soft">{icon(item["icon"])}</span>'
+            f'<span>{rich_text(item["text"])}</span></li>'
+            for index, item in enumerate(page["specialties"]["items"])
+        )
         context.update({
+            "about": page,
             "page_banner": self.page_banner(
-                context, page["title"], page["lead"],
+                context, page["heading"], page["subheading"],
                 [("خانه", context["nav"]["home"]), (page["title"], None)],
             ),
-            "about_paragraphs": "\n".join(f"<p>{escape(text)}</p>" for text in page["paragraphs"]),
-            "field_cards": self.field_cards(context["nav"]),
-            "value_cards": self.value_cards(),
+            "about_intro": "\n".join(f"<p>{rich_text(text)}</p>" for text in page["intro"]),
+            "specialty_items": specialty_items,
+            "about_approach": rich_text(page["approach"]),
+            "vision_paragraphs": "\n".join(
+                f"<p>{rich_text(text)}</p>" for text in page["vision"]["paragraphs"]
+            ),
             "wave_art": wave_art(),
         })
         self.write_page(
             path="about",
             template="about.html",
             title=f'{page["title"]} | {self.company["name"]}',
-            description=page["lead"],
+            description=page["intro"][0],
             context=context,
             json_ld=[self.breadcrumb_json_ld([("خانه", ""), (page["title"], "about")])],
         )

@@ -885,24 +885,6 @@ small {
   transform: translateX(-4px);
 }
 
-.value-card {
-  padding: 1.75rem;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: #fff;
-  box-shadow: var(--shadow-sm);
-}
-
-.value-card h3 {
-  margin-top: 1rem;
-  font-size: 1.12rem;
-  font-weight: 800;
-}
-
-.value-card p {
-  color: var(--muted);
-}
-
 .value-list {
   display: grid;
   gap: 1.1rem;
@@ -939,6 +921,69 @@ small {
 .wave-art {
   width: 100%;
   height: auto;
+}
+
+/* ----- About page ------------------------------------------------------- */
+
+.specialty-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.specialty-grid li {
+  display: flex;
+  flex: 0 0 100%;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: var(--shadow-sm);
+  font-weight: 600;
+  line-height: 1.8;
+}
+
+@media (min-width: 700px) {
+  .specialty-grid li {
+    flex-basis: calc((100% - 1rem) / 2);
+  }
+}
+
+@media (min-width: 1080px) {
+  .specialty-grid li {
+    flex-basis: calc((100% - 2rem) / 3);
+  }
+}
+
+.statement {
+  max-width: 56rem;
+  margin-inline: auto;
+  padding-inline-start: clamp(1.25rem, 3vw, 2rem);
+  border-inline-start: 4px solid var(--blue);
+  border-image: linear-gradient(180deg, #22d3ee, #3b82f6 40%, #8b5cf6 72%, #ec4899) 1;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+  font-weight: 600;
+  line-height: 2.1;
+}
+
+.vision {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.1fr);
+  align-items: start;
+  gap: clamp(1.5rem, 5vw, 4rem);
+}
+
+.vision header .icon-badge {
+  margin-bottom: 1rem;
+}
+
+@media (max-width: 800px) {
+  .vision {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* ----- Products --------------------------------------------------------- */
