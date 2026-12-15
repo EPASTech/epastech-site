@@ -115,6 +115,7 @@ python -m http.server 8000 --directory dist
 - دلیل: از داخل ایران اتصال مستقیم به GitHub Pages با دامنه‌ی اختصاصی برقرار نمی‌شود. بازدیدکننده به Cloudflare وصل می‌شود و Cloudflare سایت را از گیت‌هاب می‌گیرد. رکوردها را به «DNS only» برنگردانید.
 - در Cloudflare باید **ECH (Encrypted Client Hello)** و **HTTP/3 (QUIC)** خاموش باشند؛ اتصال‌هایی که از این دو استفاده می‌کنند در ایران قطع می‌شوند و سایت در مرورگرهایی مثل Chrome باز نمی‌شود. پلن رایگان کلید ECH را در داشبورد ندارد؛ فایل `tools/disable-cloudflare-ech.cmd` هر دو را از طریق API خاموش می‌کند (توکن لازم: Zone Settings — Edit و Zone — Read برای همین دامنه). HTTP/3 را در داشبورد هم می‌توان خاموش کرد: Speed ← Settings ← Protocol Optimization.
 - بررسی: نشانی `https://epastech.ir/cdn-cgi/trace` باید `sni=plaintext` و `http=http/2` نشان دهد. اگر `sni=encrypted` دیده شود، ECH هنوز روشن است.
+- **Web Analytics (RUM)** در Cloudflare خاموش است (Web analytics ← Manage site ← Disable). اسکریپت آن (`static.cloudflareinsights.com`) از ایران باز نمی‌شود و اگر روشن باشد، بارگذاری هر صفحه حدود ۳۰ ثانیه طول می‌کشد.
 - در گیت‌هاب (Settings ← Pages) دامنه‌ی اختصاصی `epastech.ir` ثبت و «Enforce HTTPS» روشن است.
 
 ## فونت
