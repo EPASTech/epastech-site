@@ -113,7 +113,8 @@ python -m http.server 8000 --directory dist
 - دامنه‌ی `epastech.ir` در ایرنیک ثبت است و نیم‌سرورهایش روی Cloudflare تنظیم شده (`marlowe.ns.cloudflare.com` و `rex.ns.cloudflare.com`).
 - در Cloudflare چهار رکورد A برای `@` (نشانی‌های GitHub Pages: `185.199.108.153` تا `185.199.111.153`) و یک رکورد CNAME برای `www` (به `epastech.github.io`) وجود دارد. **Proxy status همه‌ی آن‌ها «Proxied» (ابر نارنجی)** و حالت **SSL/TLS روی Full** است.
 - دلیل: از داخل ایران اتصال مستقیم به GitHub Pages با دامنه‌ی اختصاصی برقرار نمی‌شود. بازدیدکننده به Cloudflare وصل می‌شود و Cloudflare سایت را از گیت‌هاب می‌گیرد. رکوردها را به «DNS only» برنگردانید.
-- در Cloudflare باید **ECH (Encrypted Client Hello)** و **HTTP/3 (QUIC)** خاموش باشند؛ اتصال‌هایی که از این دو استفاده می‌کنند در ایران قطع می‌شوند و سایت در مرورگرهایی مثل Chrome باز نمی‌شود. پلن رایگان کلید ECH را در داشبورد ندارد؛ فایل `tools/disable-cloudflare-ech.cmd` هر دو را از طریق API خاموش می‌کند (توکن لازم: Zone Settings — Edit و Zone — Read برای همین دامنه).
+- در Cloudflare باید **ECH (Encrypted Client Hello)** و **HTTP/3 (QUIC)** خاموش باشند؛ اتصال‌هایی که از این دو استفاده می‌کنند در ایران قطع می‌شوند و سایت در مرورگرهایی مثل Chrome باز نمی‌شود. پلن رایگان کلید ECH را در داشبورد ندارد؛ فایل `tools/disable-cloudflare-ech.cmd` هر دو را از طریق API خاموش می‌کند (توکن لازم: Zone Settings — Edit و Zone — Read برای همین دامنه). HTTP/3 را در داشبورد هم می‌توان خاموش کرد: Speed ← Settings ← Protocol Optimization.
+- بررسی: نشانی `https://epastech.ir/cdn-cgi/trace` باید `sni=plaintext` و `http=http/2` نشان دهد. اگر `sni=encrypted` دیده شود، ECH هنوز روشن است.
 - در گیت‌هاب (Settings ← Pages) دامنه‌ی اختصاصی `epastech.ir` ثبت و «Enforce HTTPS» روشن است.
 
 ## فونت
